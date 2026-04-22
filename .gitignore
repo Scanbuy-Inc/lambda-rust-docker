@@ -1,3 +1,10 @@
 tests/test-*/test-out.log
 target
 .DS_Store
+node_modules/
+dist/
+coverage/
+*.log
+.serverless/
+.idea/
+.env

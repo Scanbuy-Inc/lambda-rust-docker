@@ -1,0 +1,30 @@
+service: hello
+
+plugins:
+  - serverless-rust
+
+custom:
+  rust:
+    dockerTag: latest
+    dockerImage: public.ecr.aws/u6y4s3w1/lambda-rust
+
+provider:
+  name: aws
+  runtime: rust
+  region: us-west-2
+  stage: stgk8s
+  architecture: arm64
+  deploymentBucket:
+    name: ${self:provider.region}-serverless-deployments-sb
+    maxPreviousDeploymentArtifacts: 14
+
+package:
+  individually: true
+
+functions:
+  hello:
+    handler: hello.bootstrap
+    events:
+      - httpApi:
+          path: /hello
+          method: get

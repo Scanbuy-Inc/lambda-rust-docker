@@ -1,0 +1,8 @@
+{
+  "name": "hello",
+  "version": "1.0.0",
+  "devDependencies": {
+    "serverless": "^3",
+    "serverless-rust": "file:../serverless-rust"
+  }
+}

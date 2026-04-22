@@ -1,5 +1,10 @@
 # AWS Lambda [Rust](https://www.rust-lang.org/) docker builder 🐑 🦀 🐳 [![Build Status](https://github.com/softprops/lambda-rust/workflows/Main/badge.svg)](https://github.com/softprops/lambda-rust/actions)
 
+# Build Rust
+
+```shell
+docker buildx build --platform linux/amd64,linux/arm64 --build-arg RUST_VERSION=1.95.0 -t public.ecr.aws/u6y4s3w1/lambda-rust:latest  -t public.ecr.aws/u6y4s3w1/lambda-rust:1.95.0 --push .
+```
 
 ## 🤔 about
 
@@ -197,4 +202,3 @@ $ cargo aws-lambda --help
 More instructions can be found [here](https://github.com/vvilhonen/cargo-aws-lambda).
 
 
-Doug Tangren (softprops) 2020

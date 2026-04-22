@@ -34,6 +34,11 @@ export CARGO_TARGET_DIR=$PWD/target/lambda
         echo "Install hook ran successfully"
     fi
 
+    # configure git to use PAT for GitHub HTTPS auth
+    if [[ -n "$GITHUB_PAT" ]]; then
+        git config --global url."https://${GITHUB_PAT}@github.com/".insteadOf "https://github.com/"
+    fi
+
     # source cargo
     . $CARGO_HOME/env
 
@@ -62,8 +67,8 @@ function package() {
         objcopy --strip-debug --strip-unneeded "$file"
         objcopy --add-gnu-debuglink="$file.debug" "$file"
     fi
-    rm "$file.zip" > 2&>/dev/null || true
-    rm -r "${OUTPUT_FOLDER}" > 2&>/dev/null || true
+    rm "$file.zip" 2>/dev/null || true
+    rm -r "${OUTPUT_FOLDER}" 2>/dev/null || true
     mkdir -p "${OUTPUT_FOLDER}"
     cp "${file}" "${OUTPUT_FOLDER}/bootstrap"
     cp "${file}.debug" "${OUTPUT_FOLDER}/bootstrap.debug" > 2&>/dev/null || true
